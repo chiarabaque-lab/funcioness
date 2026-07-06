@@ -1,0 +1,144 @@
+1- Crear una función precio_con_iva(precio) que reciba un precio y devuelva el valor con 21% de IVA.
+
+delimiter//
+create function precio_con_iva(precio decimal(10,2))
+returns decimal(10,2)
+deterministics
+begin
+return precio*1.21;
+end//
+delimiter;
+
+
+2- Crear una función doble_stock(stock) que devuelva el doble del stock recibido.
+delimiter//
+create function doble_stock(stock int)
+returns int
+deterministics
+begin
+return stock * 2;
+end//
+delimiter;
+
+3- Crear una función nombre_completo(nombre, apellido) que devuelva:  Apellido, Nombre
+delimiter//
+create function nombre_completo(nombre varchar(50), apellido varchar(50))
+returns varchar(100);
+deterministics
+begin
+return concat(apellido, ",", nombre);
+end//
+delimiter;
+
+4- Crear una función estado_stock(stock) que devuelva:
+"Sin stock" si stock = 0
+"Bajo" si stock < 20
+"Disponible" en cualquier otro caso.
+delimiter//
+create function estado_stock(stock int)
+returns varchar(100)
+begin
+if stock=0 then
+  return "Sin stock";
+else if stock<20
+  return "Bajo";
+else stock>20
+  return "Disponible";
+end if;
+end//
+delimiter;
+
+
+
+5- Crear una función clasificar_precio(precio) que devuelva:
+"Barato" si precio < 100
+"Medio" si precio entre 100 y 500
+"Caro" si precio > 500
+
+delimiter//
+create function clasificar_precio(precio decimal(10,2))
+returns varchar(100)
+begin
+if precio<100 then
+  return "Barato";
+else if precio <=500
+  return "Medio";
+else 
+  return "Caro";
+end if;
+end//
+delimiter;
+
+
+6- Crear una función aplicar_descuento(precio, porcentaje) que devuelva el precio con descuento aplicado.
+delimiter//
+create function aplicar_descuento(precio decimal(10,2), porcentaje decimal(5,2)
+returns decimal(10,2)
+begin
+return precio-(precio*porcentaje/100.0);
+end//
+delimiter;
+
+
+7-Crear una función obtener_precio(p_id_producto) que consulte la tabla productos y devuelva el precio del producto indicado.
+delimiter//
+create function obtener_precio(id_producto int)
+returns decimal(10,2)
+begin
+declare p_precio decimal(10,2)
+
+select precio
+into p_precio
+from Productos
+where id_producto=p_id_producto;
+return p_precio;
+end//
+delimiter;
+
+
+8-Crear una función obtener_stock(id_producto) que devuelva el stock actual de un producto.
+delimiter//
+create function obtener_stock(id_producto int)
+returns int
+begin
+declare p_stock(int)
+
+select stock
+into p_stock
+from Productos
+where id_producto=p_id_producto;
+return p_stock;
+end//
+delimiter;
+
+
+9-Crear una función nombre_cliente(c_id_cliente) que devuelva: apellido y nombre
+delimiter//
+create function nombre_cliente(id_cliente int)
+returns varchar(200)
+begin
+declare nom varchar(100);
+declare ape varchar(100);
+select nombre, apellido
+into nom, ape
+where id_cliente=c_id_cliente;
+return concat(nom, ",", ape);
+end//
+delimiter;
+
+
+10- Crear una función marca_producto(id_producto) que devuelva la marca del producto.
+delimiter//
+create function marca_producto(p_id_producto int)
+returns varchar(100)
+begin
+declare p_marca varchar(100);
+select marca
+into p_marca
+where id_producto=p_id_producto;
+return p_marca;
+end//
+delimiter;
+
+
+
